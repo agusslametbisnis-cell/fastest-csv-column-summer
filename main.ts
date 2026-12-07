@@ -4,8 +4,8 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 
-const inputDir = "/input";
-const outputDir = "/output";
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 const files = fs.readdirSync(inputDir).filter((f) => {
   const st = fs.statSync(path.join(inputDir, f));
